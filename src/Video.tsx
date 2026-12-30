@@ -4,16 +4,15 @@ import {
   AbsoluteFill,
   interpolate,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
+import { Subtitles } from "./components/Subtitles";
 
 export const Video: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
   const opacity = interpolate(
     frame,
-    [0, 30],
+    [0, 25],
     [0, 1],
     { extrapolateRight: "clamp" }
   );
@@ -28,7 +27,8 @@ export const Video: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#101827",
+        background:
+          "linear-gradient(145deg, #101827, #164e63)",
         justifyContent: "center",
         alignItems: "center",
         fontFamily: "Arial",
@@ -46,15 +46,33 @@ export const Video: React.FC = () => {
       >
         AI VIDEO FACTORY
       </div>
+
       <div
         style={{
+          position: "absolute",
+          top: "58%",
           color: "#38BDF8",
           fontSize: 30,
-          marginTop: 30,
+          fontWeight: 700,
         }}
       >
-        Powered by Remotion
+        POWERED BY REMOTION
       </div>
+
+      <Subtitles
+        captions={[
+          {
+            text: "WELCOME TO AI VIDEO FACTORY",
+            startFrame: 0,
+            endFrame: 75,
+          },
+          {
+            text: "CREATE VIDEOS AUTOMATICALLY",
+            startFrame: 75,
+            endFrame: 150,
+          },
+        ]}
+      />
     </AbsoluteFill>
   );
 };
