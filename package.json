@@ -1,0 +1,23 @@
+
+{
+  "name": "ai-video-factory-remotion",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Open-source toolkit for automated AI video production with Remotion.",
+  "license": "MIT",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "build": "remotion bundle src/index.ts",
+    "render": "remotion render src/index.ts MainVideo out/video.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}
